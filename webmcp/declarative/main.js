@@ -34,7 +34,8 @@ const CLASS = {
 };
 const BASE = { skill: 6, stamina: 10, magic: 6 };
 
-const ADJ = { Human: "a human", Elf: "an elven", Dwarf: "a dwarven" };
+const ADJART = { Human: "a human", Elf: "an elven", Dwarf: "a dwarven" };
+const ADJ = { Human: "Human", Elf: "Elven", Dwarf: "Dwarven" };
 
 let autoBio = ""; // last value we wrote into the biography
 let bioEdited = false; // true once the person types their own
@@ -64,7 +65,7 @@ function update() {
     autoBio =
       f.name.value +
       " is " +
-      ADJ[f.race.value] +
+      ADJART[f.race.value] +
       " " +
       f.cls.value.toLowerCase() +
       " from the village of Silvermane. They have just joined the Adventurer's Guild in hope of fame and fortune.";
@@ -100,7 +101,7 @@ form.addEventListener("submit", function (e) {
   }
 
   $("sName").textContent = f.name.value;
-  $("sSub").textContent = f.race.value + " " + f.cls.value;
+  $("sSub").textContent = ADJ[f.race.value] + " " + f.cls.value.toLowerCase();
   $("sAge").textContent = f.age.value;
   $("sRace").textContent = f.race.value;
   $("sCls").textContent = f.cls.value;
