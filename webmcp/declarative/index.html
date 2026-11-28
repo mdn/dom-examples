@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guild Registration</title>
+    <link href="style.css" rel="stylesheet" />
+    <script async src="main.js"></script>
+  </head>
+  <body>
+    <main>
+      <div>
+        <h1>Adventurer's Guild Registration</h1>
+        <p class="lead">
+          Fill out the first four fields to generate a bio and stats, then press
+          the button to draw up a character sheet.
+        </p>
+      </div>
+
+      <section aria-labelledby="formTitle">
+        <h2 id="formTitle">New character</h2>
+        <form
+          id="charForm"
+          toolname="create_character"
+          tooldescription="Creates a new role-playing game character and displays its character sheet. The skill, stamina and magic stats are calculated automatically from the chosen race and class."
+          toolautosubmit>
+          <!-- See WebMCP attributes above -->
+          <div class="row">
+            <label
+              >Name
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                minlength="2"
+                maxlength="30"
+                autocomplete="off"
+                placeholder="e.g. Taron Redmane"
+                pattern="[A-Za-z0-9]+"
+                toolparamdescription="The character's name. Letters and numbers only, 2 to 30 characters, no spaces." />
+              <!-- See WebMCP attribute above -->
+            </label>
+            <label
+              >Age
+              <input
+                id="age"
+                name="age"
+                type="text"
+                inputmode="numeric"
+                required
+                minlength="2"
+                maxlength="3"
+                autocomplete="off"
+                placeholder="e.g. 280"
+                pattern="[0-9]+"
+                toolparamdescription="The character's age in years, as a 2 or 3 digit number (for example 25 or 280)." />
+            </label>
+          </div>
+          <div class="row">
+            <label
+              >Race
+              <select
+                id="race"
+                name="race"
+                required
+                toolparamdescription="The character's race. Elves gain skill and magic but lose stamina; dwarves gain stamina but lose skill and magic.">
+                <option value="" selected disabled>Choose a race</option>
+                <option>Human</option>
+                <option>Elf</option>
+                <option>Dwarf</option>
+              </select>
+            </label>
+            <label
+              >Class
+              <select
+                id="cls"
+                name="class"
+                required
+                toolparamdescription="The character's class. Warriors favour skill and stamina, wizards favour magic, thieves favour skill.">
+                <option value="" selected disabled>Choose a class</option>
+                <option>Warrior</option>
+                <option>Wizard</option>
+                <option>Thief</option>
+              </select>
+            </label>
+          </div>
+          <label
+            >Biography
+            <textarea
+              id="bio"
+              name="biography"
+              rows="4"
+              required
+              minlength="20"
+              maxlength="200"
+              toolparamdescription="A short biography of the character, 20 to 200 characters."></textarea>
+          </label>
+          <div class="stats">
+            <label
+              >Skill
+              <input id="skill" type="text" readonly required tabindex="-1"
+            /></label>
+            <label
+              >Stamina
+              <input id="stamina" type="text" readonly required tabindex="-1"
+            /></label>
+            <label
+              >Magic
+              <input id="magic" type="text" readonly required tabindex="-1"
+            /></label>
+          </div>
+          <button type="submit">Create character sheet</button>
+        </form>
+      </section>
+
+      <section id="sheet" hidden aria-live="polite" aria-labelledby="sName">
+        <header>
+          <h2 id="sName"></h2>
+          <div class="sub" id="sSub"></div>
+        </header>
+        <dl class="vitals">
+          <div>
+            <dt>Age</dt>
+            <dd id="sAge"></dd>
+          </div>
+          <div>
+            <dt>Race</dt>
+            <dd id="sRace"></dd>
+          </div>
+          <div>
+            <dt>Class</dt>
+            <dd id="sCls"></dd>
+          </div>
+        </dl>
+        <dl class="vitals">
+          <div>
+            <dt>Skill</dt>
+            <dd id="sSkill"></dd>
+          </div>
+          <div>
+            <dt>Stamina</dt>
+            <dd id="sStamina"></dd>
+          </div>
+          <div>
+            <dt>Magic</dt>
+            <dd id="sMagic"></dd>
+          </div>
+        </dl>
+        <p id="sBio"></p>
+      </section>
+    </main>
+  </body>
+</html>
