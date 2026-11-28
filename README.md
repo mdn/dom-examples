@@ -148,6 +148,8 @@ Do not specify supported browsers and their versions in code comments or prose, 
 
 - The "webgpu-render-demo" directory contains an example that demonstrates basic usage of the [WebGPU API](https://developer.mozilla.org/docs/Web/API/WebGPU_API) render pipeline, which is used for rendering high-performance graphics via the GPU. [View the demo live](https://mdn.github.io/dom-examples/webgpu-render-demo/).
 
+- The "webmcp" directory contains examples demonstrating the [WebMCP API](https://developer.mozilla.org/docs/Web/API/WebMCP_API). See the [WebMCP README](webmcp/README.md) for more information.
+
 - The "websockets" directory contains an example that demonstrates basic usage of the [WebSockets API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API).
 
 - The "webxr" directory contains an example showing how to [start up a WebXR session](https://mdn.github.io/dom-examples/webxr/).
