@@ -32,27 +32,38 @@
         flex-direction: column;
       }
 
-      a {
+      .listcontainer a,
+      .listcontainer button {
         flex: 1;
         text-decoration: none;
-        outline: none;
         text-align: center;
         line-height: 3;
         color: black;
+        background: palegoldenrod;
       }
 
-      a:link,
-      a:visited {
+      .listcontainer button {
+        font: inherit;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .listcontainer a:link,
+      .listcontainer a:visited {
         background: palegoldenrod;
         color: black;
       }
 
-      a:hover,
-      a:focus {
+      .listcontainer a:hover,
+      .listcontainer a:focus,
+      .listcontainer button:hover,
+      .listcontainer button:focus {
         background: orange;
       }
 
-      a:active {
+      .listcontainer a:active,
+      .listcontainer button:active {
         background: darkred;
         color: white;
       }
@@ -66,13 +77,18 @@
     <div id="mainpopover" popover>
       <nav class="listcontainer">
         <a href="#">Home</a>
-        <div class="subcontainer" tabindex="0">
-          <a href="#">Pizza <strong>></strong></a>
+        <div class="subcontainer">
+          <button
+            type="button"
+            popovertarget="subpopover"
+            popovertargetaction="toggle">
+            Pizza <strong aria-hidden="true">&gt;</strong>
+          </button>
           <div id="subpopover" popover>
             <div class="listcontainer">
               <a href="#">Margherita</a>
               <a href="#">Pepperoni</a>
-              <a href="#">Ham & Shroom</a>
+              <a href="#">Ham &amp; Shroom</a>
               <a href="#">Vegan</a>
             </div>
           </div>
