@@ -247,7 +247,7 @@
     // http://bugs.jquery.com/ticket/11461
     // http://bugs.jquery.com/ticket/7248
     // $.ajax({
-    //   url: url,
+    //   url,
     //   type: 'GET',
     //   xhrFields: { responseType: 'blob' },
     //   success: function(data, textStatus, jqXHR) {
@@ -270,7 +270,7 @@
    */
   function addPublication(biblioid, title, year, blob) {
     console.log("addPublication arguments:", arguments);
-    var obj = { biblioid: biblioid, title: title, year: year };
+    var obj = { biblioid, title, year };
     if (typeof blob != 'undefined')
       obj.blob = blob;
 
