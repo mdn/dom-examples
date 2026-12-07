@@ -27,7 +27,7 @@ function main() {
   });
 
   canvas.addEventListener("paint", () => {
-    // ElementImage objects are transferrable
+    // ElementImage objects are transferable
     const formImage = canvas.captureElementImage(form);
     // Transfer form image to the worker
     worker.postMessage({ formImage }, [formImage]);
