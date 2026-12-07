@@ -23,7 +23,7 @@ function main() {
     console.log("Geometry update:", e.elements);
     // getElementTransform() is only available on HTMLCanvasElement,
     // so it has to be read on the main thread.
-    console.log(canvas.getElementTransform(e.elements[0]));
+    console.log("Element transform:", canvas.getElementTransform(e.elements[0]));
   });
 
   canvas.addEventListener("paint", () => {
