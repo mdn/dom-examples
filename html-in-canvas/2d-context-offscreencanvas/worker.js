@@ -23,7 +23,7 @@ self.addEventListener("message", ({ data }) => {
       canvasTransform: new DOMMatrix().translate(x, y),
     });
 
-    console.log(offscreen.getElementImageDefaultSize(img));
+    console.log("Default size:", offscreen.getElementImageDefaultSize(img));
 
     img.close(); // release the snapshot
   }
