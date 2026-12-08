@@ -53,7 +53,7 @@ body {
 /* Nesting */
 
 /* Make the panel's group a parent group, so the heading and details
-         groups are nested inside it instead of being its siblings. */
+   groups are nested inside it instead of being its siblings. */
 .panel {
   view-transition-group: contain;
 }
