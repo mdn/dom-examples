@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>view-transition-group value comparison demo</title>
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="index.js"></script>
+  </head>
+  <body>
+    <h1>view-transition-group value comparison</h1>
+
+    <div class="controls">
+      <button id="run" type="button">Run transition</button>
+      <p id="unsupported">
+        Your browser doesn't support nested view transition groups.
+      </p>
+    </div>
+
+    <div class="outer">
+      <p>view-transition-name: outer<br />view-transition-group: contain</p>
+      <div class="middle">
+        <p>view-transition-name: middle<br />view-transition-group: contain</p>
+        <div class="inner">
+          <p>
+            view-transition-name: inner<br />view-transition-group: normal
+            (default)
+          </p>
+          <div class="chip normal">
+            view-transition-group: normal<br />Nested in the nearest ancestor
+            group that contains: "middle"
+          </div>
+          <div class="chip nearest">
+            view-transition-group: nearest<br />Nested in the nearest ancestor
+            group: "inner"
+          </div>
+          <div class="chip custom-ident">
+            view-transition-group: outer (a custom ident)<br />Nested in the
+            "outer" ancestor group
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

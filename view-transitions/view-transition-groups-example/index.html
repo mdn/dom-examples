@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>view-transition-group nesting demo</title>
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="index.js"></script>
+  </head>
+  <body>
+    <h1>view-transition-group</h1>
+
+    <div class="controls">
+      <p id="unsupported">
+        Your browser doesn't support nested view transition groups, so the
+        toggle won't change anything.
+      </p>
+      <label>
+        <input type="checkbox" id="nest" checked />
+        Nest groups (<code>view-transition-group: contain</code> on the panel)
+      </label>
+      <button id="toggle" type="button">Toggle details</button>
+    </div>
+
+    <section class="panel">
+      <h2>Panel</h2>
+      <p class="details">
+        This paragraph slides in from below. With nesting on, it is clipped by
+        the panel. With nesting off, it is drawn over the page outside the
+        panel.
+      </p>
+    </section>
+  </body>
+</html>
