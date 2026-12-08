@@ -1,0 +1,165 @@
+:root {
+  --bg: #e9e2d0;
+  --paper: #f6f1e3;
+  --ink: #2a2118;
+  --muted: #6b5d4a;
+  --line: #b9a98a;
+  --accent: #7a1f2b;
+  --err: #a3201f;
+  --field: #fffdf6;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.55 Georgia,
+    "Iowan Old Style",
+    "Palatino Linotype",
+    serif;
+  padding: 1.5rem 1rem 3rem;
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+}
+h1,
+h2 {
+  font-weight: normal;
+  margin: 0;
+  line-height: 1.15;
+}
+h1 {
+  font-size: 2rem;
+  color: var(--accent);
+}
+h2 {
+  font-size: 1.5rem;
+}
+p.lead {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.25rem;
+}
+form {
+  display: grid;
+  gap: 1rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 520px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: var(--ink);
+}
+input,
+select,
+textarea {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.55rem 0.65rem;
+  width: 100%;
+}
+input[readonly] {
+  background: transparent;
+  border-style: dashed;
+  font-variant-numeric: tabular-nums;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+input:invalid,
+select:invalid,
+textarea:invalid {
+  border-color: var(--err);
+  border-width: 2px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+button {
+  background: var(--accent);
+  color: #f6f1e3;
+  border: 0;
+  border-radius: 3px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  justify-self: start;
+}
+#sheet[hidden] {
+  display: none;
+}
+#sheet {
+  border: 2px double var(--accent);
+}
+#sheet header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+#sheet .sub {
+  color: var(--muted);
+  font-style: italic;
+}
+dl.vitals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+dl.vitals div {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.6rem;
+  border-radius: 3px;
+}
+dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+  font-size: 1.1rem;
+}
+#sBio {
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+  overflow-wrap: anywhere;
+}
