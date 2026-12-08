@@ -72,8 +72,8 @@ body {
 
 /* --- Panel animation --- */
 
-/* The panel's group draws the panel's background itself, so we don't
-         need its snapshots. */
+/* The panel's group draws the panel's background itself,
+   so we don't need its snapshots. */
 ::view-transition-group(panel) {
   background: #dde;
   border-radius: 1rem;
