@@ -116,7 +116,7 @@ body {
 /* Details animation */
 
 /* The details only exist in the new state when growing, and only in the
-         old state when shrinking, so no direction class is needed here. */
+   old state when shrinking, so no direction class is needed here. */
 
 /* Growing: slide in once the panel has finished growing */
 ::view-transition-new(details) {
