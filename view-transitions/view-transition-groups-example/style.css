@@ -1,0 +1,142 @@
+body {
+  font-family: sans-serif;
+  max-width: 30rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+#unsupported {
+  display: none;
+  padding: 0.5rem 0.75rem;
+  background: #ffe9a8;
+  border-radius: 0.25rem;
+}
+
+/* Page layout */
+
+.panel {
+  view-transition-name: panel;
+  height: 4rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #dde;
+}
+
+.panel.expanded {
+  height: 9rem;
+}
+
+.panel h2 {
+  view-transition-name: heading;
+  margin: 0;
+  padding: 1rem;
+}
+
+.details {
+  view-transition-name: details;
+  margin: 0;
+  padding: 1rem;
+  background: #aac;
+}
+
+.panel:not(.expanded) .details {
+  display: none;
+}
+
+/* Nesting */
+
+/* Make the panel's group a parent group, so the heading and details
+         groups are nested inside it instead of being its siblings. */
+.panel {
+  view-transition-group: contain;
+}
+
+/* Turn nesting off for comparison */
+.flat .panel {
+  view-transition-group: normal;
+}
+
+/* Nested groups live in this pseudo-element (it only exists when groups
+         are nested), so this is what stops the details poking out of the
+         panel. */
+::view-transition-group-children(panel) {
+  overflow: clip;
+  border-radius: 1rem;
+}
+
+/* --- Panel animation --- */
+
+/* The panel's group draws the panel's background itself, so we don't
+         need its snapshots. */
+::view-transition-group(panel) {
+  background: #dde;
+  border-radius: 1rem;
+  animation-duration: 0.6s;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-image-pair(panel) {
+  display: none;
+}
+
+@keyframes grow {
+  from {
+    height: 4rem;
+  }
+  to {
+    height: 9rem;
+  }
+}
+
+@keyframes shrink {
+  from {
+    height: 9rem;
+  }
+  to {
+    height: 4rem;
+  }
+}
+
+/* Growing: the panel grows first */
+.growing::view-transition-group(panel) {
+  animation-name: grow;
+}
+
+/* Shrinking: it also shrinks last, after the details have slid out */
+.shrinking::view-transition-group(panel) {
+  animation-name: shrink;
+}
+
+/* Details animation */
+
+/* The details only exist in the new state when growing, and only in the
+         old state when shrinking, so no direction class is needed here. */
+
+/* Growing: slide in once the panel has finished growing */
+::view-transition-new(details) {
+  animation: slide-in 0.6s ease 0.3s both;
+}
+
+/* Shrinking: slide out straight away */
+::view-transition-old(details) {
+  animation: slide-out 0.6s ease both;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(200px);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: translateY(200px);
+  }
+}

@@ -1,0 +1,98 @@
+html {
+  font-family: sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+p {
+  margin: 0 0 0.5rem;
+}
+
+.controls {
+  width: 28rem;
+}
+
+#unsupported {
+  display: none;
+  padding: 0.75rem;
+  margin: 1rem 0;
+  background: #ffe9a8;
+  border-radius: 0.25rem;
+}
+
+/* Three nested boxes. The outer two are containing groups; the inner
+         one is not (view-transition-group is normal by default). */
+.outer,
+.middle,
+.inner {
+  padding: 1rem 2rem 2rem;
+}
+
+.outer {
+  width: 28rem;
+  font-size: 0.7rem;
+  background: #ddf;
+  view-transition-name: outer;
+  view-transition-group: contain;
+}
+
+.middle {
+  background: #bbf;
+  view-transition-name: middle;
+  view-transition-group: contain;
+}
+
+.inner {
+  background: #99f;
+  view-transition-name: inner;
+}
+
+/* Three chips, one for each kind of value */
+.chip {
+  width: 16rem;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 2px solid #333;
+  background: white;
+}
+
+/* Nested in the nearest ancestor group that contains: .middle */
+.normal {
+  view-transition-name: chip-normal;
+  view-transition-group: normal;
+}
+
+/* Nested in the nearest ancestor group: .inner */
+.nearest {
+  view-transition-name: chip-nearest;
+  view-transition-group: nearest;
+}
+
+/* Nested in the ancestor group named "outer": .outer */
+.custom-ident {
+  view-transition-name: chip-custom-ident;
+  view-transition-group: outer;
+}
+
+/* Nested groups are drawn inside their parent group's
+         ::view-transition-group-children, so clipping it clips them. */
+::view-transition-group-children(*) {
+  overflow: clip;
+}
+
+/* Slide the chips to the right and back. Each one is clipped at the
+         edge of the box it is nested in. */
+::view-transition-image-pair(chip-normal),
+::view-transition-image-pair(chip-nearest),
+::view-transition-image-pair(chip-custom-ident) {
+  animation: slide 6s ease-in-out;
+}
+
+@keyframes slide {
+  35%,
+  65% {
+    transform: translateX(9rem);
+  }
+}
