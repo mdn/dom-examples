@@ -23,7 +23,7 @@ p {
 }
 
 /* Three nested boxes. The outer two are containing groups; the inner
-         one is not (view-transition-group is normal by default). */
+   one is not (view-transition-group is normal by default). */
 .outer,
 .middle,
 .inner {
