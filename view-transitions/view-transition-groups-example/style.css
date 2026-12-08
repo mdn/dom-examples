@@ -64,8 +64,7 @@ body {
 }
 
 /* Nested groups live in this pseudo-element (it only exists when groups
-         are nested), so this is what stops the details poking out of the
-         panel. */
+   are nested), so this is what stops the details poking out of the panel. */
 ::view-transition-group-children(panel) {
   overflow: clip;
   border-radius: 1rem;
