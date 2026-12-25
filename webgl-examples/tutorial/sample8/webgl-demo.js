@@ -192,7 +192,7 @@ function initTexture(gl) {
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, texture);
 
-  // Because video has to be download over the internet
+  // Because video has to be downloaded over the internet
   // they might take a moment until it's ready so
   // put a single pixel in the texture so we can
   // use it immediately.
