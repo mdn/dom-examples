@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guild Registration</title>
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="main.js"></script>
+    <script defer src="webmcp.js"></script>
+  </head>
+  <body>
+    <main>
+      <div>
+        <h1>Adventurer's Guild Registration</h1>
+        <p class="lead">
+          Fill out the first four fields to generate a bio and stats, then press
+          the button to draw up a character sheet.
+        </p>
+      </div>
+
+      <section aria-labelledby="formTitle">
+        <h2 id="formTitle">New character</h2>
+        <form id="charForm">
+          <div class="row">
+            <label
+              >Name
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                minlength="2"
+                maxlength="30"
+                autocomplete="off"
+                placeholder="e.g. Taron Redmane"
+                pattern="[A-Za-z0-9]+" />
+            </label>
+            <label
+              >Age
+              <input
+                id="age"
+                name="age"
+                type="text"
+                inputmode="numeric"
+                required
+                minlength="2"
+                maxlength="3"
+                autocomplete="off"
+                placeholder="e.g. 280"
+                pattern="[0-9]+" />
+            </label>
+          </div>
+          <div class="row">
+            <label
+              >Race
+              <select id="race" name="race" required>
+                <option value="" selected disabled>Choose a race</option>
+                <option>Human</option>
+                <option>Elf</option>
+                <option>Dwarf</option>
+              </select>
+            </label>
+            <label
+              >Class
+              <select id="cls" name="cls" required>
+                <option value="" selected disabled>Choose a class</option>
+                <option>Warrior</option>
+                <option>Wizard</option>
+                <option>Thief</option>
+              </select>
+            </label>
+          </div>
+          <label
+            >Biography
+            <textarea
+              id="bio"
+              name="bio"
+              rows="4"
+              required
+              minlength="20"
+              maxlength="200"></textarea>
+          </label>
+          <div class="stats">
+            <label>Skill <input id="skill" type="text" readonly /></label>
+            <label>Stamina <input id="stamina" type="text" readonly /></label>
+            <label>Magic <input id="magic" type="text" readonly /></label>
+          </div>
+          <button type="submit">Create character sheet</button>
+        </form>
+      </section>
+
+      <section id="sheet" hidden aria-live="polite" aria-labelledby="sName">
+        <header>
+          <h2 id="sName"></h2>
+          <div class="sub" id="sSub"></div>
+        </header>
+        <dl class="vitals">
+          <div>
+            <dt>Age</dt>
+            <dd id="sAge"></dd>
+          </div>
+          <div>
+            <dt>Race</dt>
+            <dd id="sRace"></dd>
+          </div>
+          <div>
+            <dt>Class</dt>
+            <dd id="sCls"></dd>
+          </div>
+        </dl>
+        <dl class="vitals">
+          <div>
+            <dt>Skill</dt>
+            <dd id="sSkill"></dd>
+          </div>
+          <div>
+            <dt>Stamina</dt>
+            <dd id="sStamina"></dd>
+          </div>
+          <div>
+            <dt>Magic</dt>
+            <dd id="sMagic"></dd>
+          </div>
+        </dl>
+        <p id="sBio"></p>
+      </section>
+    </main>
+  </body>
+</html>
