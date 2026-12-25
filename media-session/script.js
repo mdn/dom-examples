@@ -57,7 +57,7 @@ const allMeta = [
 // all tracks sourced from https://mixkit.co for use under creative commons license
 
 let isSupported = false;
-// check for compatibility & set the first track metatdata
+// check for compatibility & set the first track metadata
 if ("mediaSession" in navigator) {
   isSupported = true;
   navigator.mediaSession.metadata = new MediaMetadata(allMeta[0]);
@@ -96,7 +96,7 @@ function playAudio() {
     .catch(error => console.log(error));
 }
 
-// let's declare all actions handlers in an array and we'll loop through them with a try ... catch below
+// let's declare all action handlers in an array and we'll loop through them with a try ... catch below
 // NB play/pause should be active by default, however other actions need to be set
 // set a skip time (seconds) for seeking back/forward
 const defaultSkipTime = 10;
@@ -116,7 +116,7 @@ const actionHandlers = [
   [
     'pause',
     () => {
-      // pause out audio
+      // pause our audio
       audioEl.pause();
       // set playback state
       navigator.mediaSession.playbackState = "paused";
